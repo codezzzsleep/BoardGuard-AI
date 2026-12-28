@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.coverage
+build/
+dist/
+out/
+.env
+.env.*
+*.env
+local-projects/
+.DS_Store
