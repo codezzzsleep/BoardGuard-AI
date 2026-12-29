@@ -1,0 +1,455 @@
+{
+  "schema": "boardguard.review/1",
+  "ruleset": "esp32s3-manual/1",
+  "sources": {
+    "board": "182552b4e119a4ca760131395ca868c3a586bf7df4bc11177cfa114ef28ad4c5",
+    "pcb": null,
+    "bom": null
+  },
+  "context": {
+    "access": {
+      "SW1": false,
+      "SW2": true,
+      "TP1": true,
+      "J1": true,
+      "J2": true
+    },
+    "io46_low": null,
+    "uart": {},
+    "module": ""
+  },
+  "scope": "service",
+  "target": "U1",
+  "input_id": "477e99c4f0fd70c0fb84036291e95311a0bbe6eba7355b49b354425e5f173413",
+  "source": "board.enet",
+  "sheet": "",
+  "summary": {
+    "format": "enet/2.0.0",
+    "sha256": "182552b4e119a4ca760131395ca868c3a586bf7df4bc11177cfa114ef28ad4c5",
+    "components": 8,
+    "pins": 26,
+    "nets": 8,
+    "unconnected_pins": 0
+  },
+  "model": "ESP32-S3-WROOM-1-N16R8",
+  "checks": [
+    {
+      "id": "s3.power",
+      "title": "模组电源与地",
+      "status": "candidate",
+      "detail": "电源与地分属不同网络。未测实际电压。",
+      "advice": "确认 3.3 V 供电范围、地回路和上电波形。",
+      "evidence": [
+        {
+          "ref": "U1",
+          "pin": "1",
+          "name": "GND",
+          "net": "GND"
+        },
+        {
+          "ref": "U1",
+          "pin": "2",
+          "name": "3V3",
+          "net": "3V3"
+        }
+      ],
+      "source": "reset"
+    },
+    {
+      "id": "s3.en",
+      "title": "EN 上电条件",
+      "status": "candidate",
+      "detail": "上拉 R2 (10k)",
+      "advice": "确认 EN 不悬空，并核对电源稳定与复位释放顺序。",
+      "evidence": [
+        {
+          "ref": "U1",
+          "pin": "3",
+          "name": "EN",
+          "net": "CHIP_EN"
+        },
+        {
+          "ref": "R2",
+          "pin": "1",
+          "name": "1",
+          "net": "CHIP_EN"
+        },
+        {
+          "ref": "R2",
+          "pin": "2",
+          "name": "2",
+          "net": "3V3"
+        }
+      ],
+      "source": "reset"
+    },
+    {
+      "id": "s3.strap46",
+      "title": "联合下载 · GPIO46",
+      "status": "candidate",
+      "detail": "直连地",
+      "advice": "联合下载要求 GPIO0 和 GPIO46 同为低。核实外部驱动、贴装及复位采样，勿直接短接信号。",
+      "evidence": [
+        {
+          "ref": "U1",
+          "pin": "16",
+          "name": "IO46",
+          "net": "GND"
+        },
+        {
+          "ref": "U1",
+          "pin": "27",
+          "name": "IO0",
+          "net": "MODE"
+        }
+      ],
+      "source": "straps"
+    },
+    {
+      "id": "s3.boot_access",
+      "title": "BOOT 操作入口",
+      "status": "candidate",
+      "detail": "SW1 不可达、TP1 可达",
+      "advice": "核对 BOOT 按键是否能操作，测试点是否有合适的夹具。",
+      "evidence": [
+        {
+          "ref": "U1",
+          "pin": "27",
+          "name": "IO0",
+          "net": "MODE"
+        },
+        {
+          "ref": "SW1",
+          "pin": "1",
+          "name": "A",
+          "net": "MODE"
+        },
+        {
+          "ref": "SW1",
+          "pin": "2",
+          "name": "B",
+          "net": "GND"
+        },
+        {
+          "ref": "TP1",
+          "pin": "1",
+          "name": "BOOT",
+          "net": "MODE"
+        }
+      ],
+      "source": "usb"
+    },
+    {
+      "id": "s3.en_access",
+      "title": "EN 操作入口",
+      "status": "candidate",
+      "detail": "SW2 可达",
+      "advice": "核对 EN 按键是否能操作，测试点是否有合适的夹具。",
+      "evidence": [
+        {
+          "ref": "U1",
+          "pin": "3",
+          "name": "EN",
+          "net": "CHIP_EN"
+        },
+        {
+          "ref": "SW2",
+          "pin": "1",
+          "name": "A",
+          "net": "CHIP_EN"
+        },
+        {
+          "ref": "SW2",
+          "pin": "2",
+          "name": "B",
+          "net": "GND"
+        }
+      ],
+      "source": "usb"
+    },
+    {
+      "id": "s3.port.J1",
+      "title": "J1 · USB D+ / D−",
+      "status": "candidate",
+      "detail": "直接连接的脚号与数据线一致。",
+      "advice": "对照连接器视向、串联元件和实际走线，确认后复查。未检验电源、CC 与信号质量。",
+      "evidence": [
+        {
+          "ref": "J1",
+          "pin": "A6",
+          "name": "D+",
+          "net": "USB_P"
+        },
+        {
+          "ref": "J1",
+          "pin": "B6",
+          "name": "D+",
+          "net": "USB_P"
+        },
+        {
+          "ref": "J1",
+          "pin": "A7",
+          "name": "D-",
+          "net": "USB_N"
+        },
+        {
+          "ref": "J1",
+          "pin": "B7",
+          "name": "D-",
+          "net": "USB_N"
+        },
+        {
+          "ref": "J1",
+          "pin": "A1",
+          "name": "GND",
+          "net": "GND"
+        },
+        {
+          "ref": "U1",
+          "pin": "14",
+          "name": "IO20",
+          "net": "USB_P"
+        },
+        {
+          "ref": "U1",
+          "pin": "13",
+          "name": "IO19",
+          "net": "USB_N"
+        },
+        {
+          "ref": "U1",
+          "pin": "1",
+          "name": "GND",
+          "net": "GND"
+        }
+      ],
+      "source": "usb"
+    },
+    {
+      "id": "s3.port.J2",
+      "title": "J2 · UART0",
+      "status": "candidate",
+      "detail": "直接连接的脚号与数据线一致。",
+      "advice": "对照连接器视向、串联元件和实际走线，确认后复查。未检验电源、CC 与信号质量。",
+      "evidence": [
+        {
+          "ref": "J2",
+          "pin": "2",
+          "name": "BOARD_TX",
+          "net": "SER_TX"
+        },
+        {
+          "ref": "J2",
+          "pin": "3",
+          "name": "BOARD_RX",
+          "net": "SER_RX"
+        },
+        {
+          "ref": "J2",
+          "pin": "1",
+          "name": "GND",
+          "net": "GND"
+        },
+        {
+          "ref": "U1",
+          "pin": "37",
+          "name": "TXD0",
+          "net": "SER_TX"
+        },
+        {
+          "ref": "U1",
+          "pin": "36",
+          "name": "RXD0",
+          "net": "SER_RX"
+        },
+        {
+          "ref": "U1",
+          "pin": "1",
+          "name": "GND",
+          "net": "GND"
+        }
+      ],
+      "source": "uart"
+    },
+    {
+      "id": "s3.manual",
+      "title": "手动维护 · 完整路径",
+      "status": "candidate",
+      "detail": "至少有一条路径满足本次静态检查的必要条件。",
+      "advice": "分别失去 TP1 或 SW2 都会切断全部候选。考虑保留独立维护入口。",
+      "evidence": [
+        {
+          "ref": "U1",
+          "pin": "3",
+          "name": "EN",
+          "net": "CHIP_EN"
+        },
+        {
+          "ref": "U1",
+          "pin": "27",
+          "name": "IO0",
+          "net": "MODE"
+        },
+        {
+          "ref": "U1",
+          "pin": "16",
+          "name": "IO46",
+          "net": "GND"
+        },
+        {
+          "ref": "U1",
+          "pin": "13",
+          "name": "IO19",
+          "net": "USB_N"
+        },
+        {
+          "ref": "U1",
+          "pin": "14",
+          "name": "IO20",
+          "net": "USB_P"
+        },
+        {
+          "ref": "U1",
+          "pin": "36",
+          "name": "RXD0",
+          "net": "SER_RX"
+        },
+        {
+          "ref": "U1",
+          "pin": "37",
+          "name": "TXD0",
+          "net": "SER_TX"
+        }
+      ],
+      "source": "usb"
+    }
+  ],
+  "route": {
+    "status": "candidate",
+    "critical": [
+      "TP1",
+      "SW2"
+    ],
+    "cuts": [
+      [
+        "TP1"
+      ],
+      [
+        "SW2"
+      ],
+      [
+        "J1",
+        "J2"
+      ]
+    ],
+    "restore": [],
+    "fixed": "candidate",
+    "ask": [],
+    "experiments": [
+      {
+        "refs": [
+          "TP1"
+        ],
+        "access": false,
+        "status": "risk"
+      },
+      {
+        "refs": [
+          "SW2"
+        ],
+        "access": false,
+        "status": "risk"
+      },
+      {
+        "refs": [
+          "J1",
+          "J2"
+        ],
+        "access": false,
+        "status": "risk"
+      },
+      {
+        "refs": [
+          "J1"
+        ],
+        "access": false,
+        "status": "candidate"
+      },
+      {
+        "refs": [
+          "J2"
+        ],
+        "access": false,
+        "status": "candidate"
+      }
+    ],
+    "groups": [
+      {
+        "role": "BOOT",
+        "contacts": [
+          {
+            "ref": "SW1",
+            "connection": "candidate",
+            "access": false
+          },
+          {
+            "ref": "TP1",
+            "connection": "candidate",
+            "access": true
+          }
+        ]
+      },
+      {
+        "role": "EN",
+        "contacts": [
+          {
+            "ref": "SW2",
+            "connection": "candidate",
+            "access": true
+          }
+        ]
+      },
+      {
+        "role": "DATA",
+        "contacts": [
+          {
+            "ref": "J1",
+            "connection": "candidate",
+            "access": true
+          },
+          {
+            "ref": "J2",
+            "connection": "candidate",
+            "access": true
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [],
+  "notes": [],
+  "status": "candidate",
+  "references": {
+    "design": [
+      "本次导入的工程与清单",
+      ""
+    ],
+    "straps": [
+      "乐鑫 WROOM-1 / 1U · 引脚与启动表 4-3",
+      "https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf#page=14"
+    ],
+    "reset": [
+      "乐鑫硬件指南 · 上电、复位与绑带采样",
+      "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html"
+    ],
+    "usb": [
+      "ESP-IDF · USB 引脚重配置后的手动下载",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/usb-serial-jtag-console.html#usb-pin-reconfiguration"
+    ],
+    "uart": [
+      "乐鑫硬件指南 · 下载接口",
+      "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/download-guidelines.html"
+    ]
+  },
+  "hardware_verified": false
+}

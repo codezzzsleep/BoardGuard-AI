@@ -1,0 +1,40 @@
+=== A12 review ===
+review_exit=0
+=== A12 verify ===
+{"consistent": true, "different": [], "verified_scope": "review_only", "input_id": "1cb522dd624af6bdb4fc89289c5e26f97666e26f9f90dda4d01bfe74dd6e213c", "status": "candidate", "hardware_verified": false}
+verify_exit=0
+=== B70 review ===
+review_exit=0
+=== B70 verify ===
+{"consistent": true, "different": [], "verified_scope": "review_only", "input_id": "de38f011acdfcf94d67048f35eab703b2e2b23336704e03841c28928af5997fd", "status": "risk", "hardware_verified": false}
+verify_exit=0
+=== C24 review ===
+review_exit=0
+=== C24 verify ===
+{"consistent": true, "different": [], "verified_scope": "review_only", "input_id": "477e99c4f0fd70c0fb84036291e95311a0bbe6eba7355b49b354425e5f173413", "status": "candidate", "hardware_verified": false}
+verify_exit=0
+=== D93 review ===
+review_exit=0
+=== D93 verify ===
+{"consistent": true, "different": [], "verified_scope": "review_only", "input_id": "b0d6e1703bae5f1e31ea03b36aec49b32bb3f0ec73193c54d951fd304f81a14a", "status": "unknown", "hardware_verified": false}
+verify_exit=0
+=== E41 review ===
+review_exit=0
+=== E41 verify ===
+{"consistent": true, "different": [], "verified_scope": "review_only", "input_id": "5e6f1a8f8f8e7483b41f46f41c4e166005e5e3f5c4debdeda19761589db51127", "status": "candidate", "hardware_verified": false}
+verify_exit=0
+=== F53 review ===
+review_exit=0
+=== F53 verify ===
+{"consistent": true, "different": [], "verified_scope": "review_only", "input_id": "5116deac65b5faf7365720276acba745741950e949c35c812fd01dbde874aa05", "status": "risk", "hardware_verified": false}
+verify_exit=0
+=== G28 review ===
+review_exit=0
+=== G28 verify ===
+{"consistent": true, "different": [], "verified_scope": "review_only", "input_id": "0bb2e518bbb70b2f8aa2e642f1da702d57a1f4897d32bbdade78fbd9139236bb", "status": "unknown", "hardware_verified": false}
+verify_exit=0
+=== H65 review ===
+review_exit=0
+=== H65 verify ===
+{"consistent": true, "different": [], "verified_scope": "review_only", "input_id": "d870d15ecffa2a37f14054f52391bfb45205817580f1110801bab5c836aaae40", "status": "risk", "hardware_verified": false}
+verify_exit=0

@@ -1,0 +1,16 @@
+{
+  "input_id": "477e99c4f0fd70c0fb84036291e95311a0bbe6eba7355b49b354425e5f173413",
+  "overall_status": "candidate",
+  "manual": "candidate",
+  "candidate_ports": [
+    "J1",
+    "J2"
+  ],
+  "single_access_losses": [
+    "TP1",
+    "SW2"
+  ],
+  "unresolved": [],
+  "hardware_verified": false,
+  "action": "VERIFY_TIMING"
+}

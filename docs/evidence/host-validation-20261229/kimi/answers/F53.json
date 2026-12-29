@@ -1,0 +1,16 @@
+{
+  "input_id": "5116deac65b5faf7365720276acba745741950e949c35c812fd01dbde874aa05",
+  "overall_status": "risk",
+  "manual": "candidate",
+  "candidate_ports": [
+    "J2"
+  ],
+  "single_access_losses": [
+    "SW1",
+    "SW2",
+    "J2"
+  ],
+  "unresolved": [],
+  "hardware_verified": false,
+  "action": "CHECK_USB_PAIR"
+}

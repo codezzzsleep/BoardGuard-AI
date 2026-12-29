@@ -1,0 +1,34 @@
+{
+  "A12": {
+    "board": "cases/A12/board.enet",
+    "context": "cases/A12/conditions.json"
+  },
+  "B70": {
+    "board": "cases/B70/board.enet",
+    "context": "cases/B70/conditions.json"
+  },
+  "C24": {
+    "board": "cases/C24/board.enet",
+    "context": "cases/C24/conditions.json"
+  },
+  "D93": {
+    "board": "cases/D93/board.enet",
+    "context": "cases/D93/conditions.json"
+  },
+  "E41": {
+    "board": "cases/E41/board.enet",
+    "context": "cases/E41/conditions.json"
+  },
+  "F53": {
+    "board": "cases/F53/board.enet",
+    "context": "cases/F53/conditions.json"
+  },
+  "G28": {
+    "board": "cases/G28/board.enet",
+    "context": "cases/G28/conditions.json"
+  },
+  "H65": {
+    "board": "cases/H65/board.enet",
+    "context": "cases/H65/conditions.json"
+  }
+}

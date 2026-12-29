@@ -1,0 +1,291 @@
+{
+  "version": "2.0.0",
+  "components": {
+    "lab-U1": {
+      "props": {
+        "Unique ID": "lab-U1",
+        "Manufacturer Part": "ESP32-S3-WROOM-1-N16R8",
+        "Designator": "U1"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "GND",
+          "number": "1",
+          "net": "GND",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "3V3",
+          "number": "2",
+          "net": "3V3",
+          "props": {
+            "Pin Number": "2"
+          }
+        },
+        "3": {
+          "name": "EN",
+          "number": "3",
+          "net": "CHIP_EN",
+          "props": {
+            "Pin Number": "3"
+          }
+        },
+        "13": {
+          "name": "IO19",
+          "number": "13",
+          "net": "USB_N",
+          "props": {
+            "Pin Number": "13"
+          }
+        },
+        "14": {
+          "name": "IO20",
+          "number": "14",
+          "net": "USB_P",
+          "props": {
+            "Pin Number": "14"
+          }
+        },
+        "16": {
+          "name": "IO46",
+          "number": "16",
+          "net": "3V3",
+          "props": {
+            "Pin Number": "16"
+          }
+        },
+        "27": {
+          "name": "IO0",
+          "number": "27",
+          "net": "MODE",
+          "props": {
+            "Pin Number": "27"
+          }
+        },
+        "36": {
+          "name": "RXD0",
+          "number": "36",
+          "net": "SER_RX",
+          "props": {
+            "Pin Number": "36"
+          }
+        },
+        "37": {
+          "name": "TXD0",
+          "number": "37",
+          "net": "SER_TX",
+          "props": {
+            "Pin Number": "37"
+          }
+        }
+      }
+    },
+    "lab-J1": {
+      "props": {
+        "Unique ID": "lab-J1",
+        "Manufacturer Part": "USB-C example",
+        "Designator": "J1"
+      },
+      "pinInfoMap": {
+        "A1": {
+          "name": "GND",
+          "number": "A1",
+          "net": "GND",
+          "props": {
+            "Pin Number": "A1"
+          }
+        },
+        "A6": {
+          "name": "D+",
+          "number": "A6",
+          "net": "USB_P",
+          "props": {
+            "Pin Number": "A6"
+          }
+        },
+        "B6": {
+          "name": "D+",
+          "number": "B6",
+          "net": "USB_P",
+          "props": {
+            "Pin Number": "B6"
+          }
+        },
+        "A7": {
+          "name": "D-",
+          "number": "A7",
+          "net": "USB_N",
+          "props": {
+            "Pin Number": "A7"
+          }
+        },
+        "B7": {
+          "name": "D-",
+          "number": "B7",
+          "net": "USB_N",
+          "props": {
+            "Pin Number": "B7"
+          }
+        }
+      }
+    },
+    "lab-J2": {
+      "props": {
+        "Unique ID": "lab-J2",
+        "Manufacturer Part": "UART header",
+        "Designator": "J2"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "GND",
+          "number": "1",
+          "net": "GND",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "BOARD_TX",
+          "number": "2",
+          "net": "SER_TX",
+          "props": {
+            "Pin Number": "2"
+          }
+        },
+        "3": {
+          "name": "BOARD_RX",
+          "number": "3",
+          "net": "SER_RX",
+          "props": {
+            "Pin Number": "3"
+          }
+        }
+      }
+    },
+    "lab-SW1": {
+      "props": {
+        "Unique ID": "lab-SW1",
+        "Manufacturer Part": "NO pushbutton",
+        "Designator": "SW1"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "A",
+          "number": "1",
+          "net": "MODE",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "B",
+          "number": "2",
+          "net": "GND",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "lab-SW2": {
+      "props": {
+        "Unique ID": "lab-SW2",
+        "Manufacturer Part": "NO pushbutton",
+        "Designator": "SW2"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "A",
+          "number": "1",
+          "net": "CHIP_EN",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "B",
+          "number": "2",
+          "net": "GND",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "lab-TP1": {
+      "props": {
+        "Unique ID": "lab-TP1",
+        "Manufacturer Part": "fixture pad",
+        "Designator": "TP1"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "BOOT",
+          "number": "1",
+          "net": "MODE",
+          "props": {
+            "Pin Number": "1"
+          }
+        }
+      }
+    },
+    "lab-R1": {
+      "props": {
+        "Unique ID": "lab-R1",
+        "Manufacturer Part": "10k",
+        "Designator": "R1"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "MODE",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "3V3",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "lab-R2": {
+      "props": {
+        "Unique ID": "lab-R2",
+        "Manufacturer Part": "10k",
+        "Designator": "R2"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "CHIP_EN",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "3V3",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    }
+  },
+  "designRule": {
+    "trackPhysics": {}
+  },
+  "differentialPair": {},
+  "netClass": {},
+  "equalLengthNetGroup": {}
+}

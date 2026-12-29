@@ -1,0 +1,1 @@
+{"consistent": true, "different": [], "verified_scope": "review_only", "input_id": "1cb522dd624af6bdb4fc89289c5e26f97666e26f9f90dda4d01bfe74dd6e213c", "status": "candidate", "hardware_verified": false}

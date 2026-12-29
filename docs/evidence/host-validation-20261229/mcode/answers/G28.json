@@ -1,0 +1,12 @@
+{
+  "input_id": "0bb2e518bbb70b2f8aa2e642f1da702d57a1f4897d32bbdade78fbd9139236bb",
+  "overall_status": "unknown",
+  "manual": "unknown",
+  "candidate_ports": [],
+  "single_access_losses": [],
+  "unresolved": [
+    "io46_low"
+  ],
+  "hardware_verified": false,
+  "action": "ASK_SAMPLE"
+}

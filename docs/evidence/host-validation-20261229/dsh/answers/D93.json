@@ -1,0 +1,10 @@
+{
+  "input_id": "b0d6e1703bae5f1e31ea03b36aec49b32bb3f0ec73193c54d951fd304f81a14a",
+  "overall_status": "unknown",
+  "manual": "unknown",
+  "candidate_ports": [],
+  "single_access_losses": [],
+  "unresolved": ["access.SW1"],
+  "hardware_verified": false,
+  "action": "ASK_ACCESS"
+}

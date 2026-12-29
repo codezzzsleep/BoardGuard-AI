@@ -1,0 +1,10 @@
+{
+  "input_id": "d870d15ecffa2a37f14054f52391bfb45205817580f1110801bab5c836aaae40",
+  "overall_status": "risk",
+  "manual": "risk",
+  "candidate_ports": [],
+  "single_access_losses": [],
+  "unresolved": [],
+  "hardware_verified": false,
+  "action": "CHECK_SAMPLE_CONFLICT"
+}

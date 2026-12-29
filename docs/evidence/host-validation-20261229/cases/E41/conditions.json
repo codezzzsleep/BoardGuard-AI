@@ -1,0 +1,10 @@
+{
+  "io46_low": null,
+  "access": {
+    "SW1": true,
+    "SW2": true,
+    "TP1": true,
+    "J1": true,
+    "J2": true
+  }
+}

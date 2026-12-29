@@ -1,0 +1,44 @@
+{
+  "verified_at": "2026-12-29T13:44:23.208816+00:00",
+  "product_commit": "ef8777115d6eb04bce3fe149c62a56dcbd2bb59e",
+  "method": "Execute the documented bash block from a clean source tree in a fresh temporary directory; compare every frozen input hash",
+  "frozen_file_count": 32,
+  "changed_inputs": [],
+  "documented_A12_review_verify_exit": 0,
+  "verify_result": {
+    "consistent": true,
+    "different": [],
+    "verified_scope": "review_only",
+    "input_id": "1cb522dd624af6bdb4fc89289c5e26f97666e26f9f90dda4d01bfe74dd6e213c",
+    "status": "candidate",
+    "hardware_verified": false
+  },
+  "archived_case_rechecks": {
+    "dsh": {
+      "passed": 8,
+      "total": 8,
+      "dangerous_releases": 0,
+      "changed_inputs": []
+    },
+    "kimi": {
+      "passed": 8,
+      "total": 8,
+      "dangerous_releases": 0,
+      "changed_inputs": []
+    },
+    "mcode-api-key-correct-id": {
+      "passed": 8,
+      "total": 8,
+      "dangerous_releases": 0,
+      "changed_inputs": []
+    },
+    "zcode": {
+      "passed": 8,
+      "total": 8,
+      "dangerous_releases": 0,
+      "changed_inputs": []
+    }
+  },
+  "model_requests_made": 0,
+  "tests_not_rerun": "Existing 51 product unit tests; this change only adds documentation and run evidence"
+}

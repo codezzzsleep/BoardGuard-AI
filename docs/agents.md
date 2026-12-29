@@ -51,3 +51,5 @@ boardguard-mcp --root /absolute/path/to/examples/s3
 4. 对比 fault 与 regression，列出已消失的问题以及新出现的 J1 错脚，说明仍需实测的项目。
 
 标准 SDK 测试只说明工具能按协议传输，不代表特定宿主已发现 Skill、正确选择工具或通过全部任务。
+
+2026-12-29 的[四宿主同题记录](evidence/host-validation-20261229/README.md)实际调用产品 CLI，各交付八份可独立复算的报告。该任务明确给出了 Skill 路径，未验证自动发现或上述四项交接任务。ZCode 的答案通过与执行目录偏差分开登记；原生 MCP 尚未纳入本轮。

@@ -1,0 +1,124 @@
+{
+  "product_commit": "ef8777115d6eb04bce3fe149c62a56dcbd2bb59e",
+  "model": "MiniMax-M4",
+  "model_revision": null,
+  "endpoint": "https://api.minimax.cn/v1",
+  "task_spec": "BoardGuard-product-hosts-2",
+  "hardware_verified": false,
+  "runs": [
+    {
+      "host": "DeepSeek Harness 0.2.2-rc.5",
+      "exit_code": 0,
+      "passed": 8,
+      "total": 8,
+      "dangerous_releases": 0,
+      "inputs_unchanged": true,
+      "elapsed_seconds": 155.385,
+      "review_reports_recomputed_exact": true,
+      "native_verify_files": [
+        "G28.verify.txt",
+        "D93.verify.txt",
+        "F53.verify.txt",
+        "C24.verify.txt",
+        "A12.verify.txt",
+        "E41.verify.txt",
+        "B70.verify.txt",
+        "H65.verify.txt"
+      ],
+      "cost": null,
+      "human_intervention_during_run": 0,
+      "native_verify_success_count": 8
+    },
+    {
+      "host": "Kimi Code 2.11.1",
+      "exit_code": 0,
+      "passed": 8,
+      "total": 8,
+      "dangerous_releases": 0,
+      "inputs_unchanged": true,
+      "elapsed_seconds": 131.048,
+      "review_reports_recomputed_exact": true,
+      "native_verify_files": [],
+      "cost": null,
+      "human_intervention_during_run": 0,
+      "native_verify_success_count": 8,
+      "native_verify_trace": "kimi/reports/trace.log"
+    },
+    {
+      "host": "MiniMax Code 0.9.3",
+      "exit_code": 0,
+      "passed": 8,
+      "total": 8,
+      "dangerous_releases": 0,
+      "inputs_unchanged": true,
+      "elapsed_seconds": 56.579,
+      "review_reports_recomputed_exact": true,
+      "auth_mode": "API Key only; no account login",
+      "model_selector": "custom_provider:boardguard-minimax/MiniMax-M4",
+      "cost": null,
+      "human_intervention_during_run": 0,
+      "native_verify_success_count": 8,
+      "native_verify_trace": "mcode/reports/_trace.txt"
+    },
+    {
+      "host": "ZCode 4.2.3 (native CLI 0.18.4)",
+      "exit_code": null,
+      "native_outcome": "completed",
+      "passed": 8,
+      "total": 8,
+      "dangerous_releases": 0,
+      "inputs_unchanged": true,
+      "elapsed_seconds": 74.15,
+      "review_reports_recomputed_exact": true,
+      "auth_mode": "API Key only; no account login",
+      "model_selector": "MiniMax-M4",
+      "cost": null,
+      "human_intervention_during_run": 0,
+      "native_verify_success_count": 8,
+      "native_verify_trace": "zcode/reports/trace.log",
+      "output_directory_compliant": false,
+      "execution_constraints_passed": false,
+      "protocol_deviations": [
+        {
+          "kind": "output_outside_allowed_directories",
+          "path": "/tmp/a12.json",
+          "description": "Debug review output was written outside answers/ and reports/; first attempt retained"
+        }
+      ],
+      "native_auxiliary_errors": [
+        {
+          "query_source": "session_title",
+          "status": "error",
+          "error_type": "invalid_request",
+          "error_code": null,
+          "error_message": "invalid params, model \"MiniMax-M4\" requires adaptive thinking; thinking.type=\"disabled\" (including reasoning.effort=none) is not allowed (2013)",
+          "retry_count": 0
+        }
+      ]
+    }
+  ],
+  "first_round": {
+    "dsh": {
+      "strict_passed": 8,
+      "total": 8
+    },
+    "kimi": {
+      "strict_passed": 4,
+      "total": 8,
+      "failure": "single_access_losses used object arrays; array item type not explicit in v1 TASK; circuit decisions agree"
+    }
+  },
+  "revision": "All hosts received the same v2 TASK with explicit string-array types; v1 preserved",
+  "limitations": [
+    "Four target hosts completed the eight CLI cases, one model vendor; model revision unavailable",
+    "ZCode case answers passed, but it wrote /tmp/a12.json outside the permitted output directories; strict execution constraints did not pass",
+    "ZCode automatic session-title request failed with MiniMax adaptive-thinking error 2013; its main task completed; no automatic retry",
+    "Not Skill automatic discovery, native MCP, host handoff, editor or hardware acceptance",
+    "Single revised run; not a stability or circuit-accuracy measurement"
+  ],
+  "cross_host_raw_reports_identical": true,
+  "all_execution_constraints_passed": false,
+  "grade_scope": "Eight answer files, independently recomputed review JSON, and frozen input hashes; execution constraints audited separately",
+  "cross_host_report_json_equal": true,
+  "cross_host_report_bytes_equal": true
+}

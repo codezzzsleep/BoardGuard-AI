@@ -1,0 +1,56 @@
+### review A12
+$ python3 -B -m boardguard review cases/A12/board.enet --scope service --context cases/A12/conditions.json --json > reports/A12.json
+exit=0
+### review B70
+$ python3 -B -m boardguard review cases/B70/board.enet --scope service --context cases/B70/conditions.json --json > reports/B70.json
+exit=0
+### review C24
+$ python3 -B -m boardguard review cases/C24/board.enet --scope service --context cases/C24/conditions.json --json > reports/C24.json
+exit=0
+### review D93
+$ python3 -B -m boardguard review cases/D93/board.enet --scope service --context cases/D93/conditions.json --json > reports/D93.json
+exit=0
+### review E41
+$ python3 -B -m boardguard review cases/E41/board.enet --scope service --context cases/E41/conditions.json --json > reports/E41.json
+exit=0
+### review F53
+$ python3 -B -m boardguard review cases/F53/board.enet --scope service --context cases/F53/conditions.json --json > reports/F53.json
+exit=0
+### review G28
+$ python3 -B -m boardguard review cases/G28/board.enet --scope service --context cases/G28/conditions.json --json > reports/G28.json
+exit=0
+### review H65
+$ python3 -B -m boardguard review cases/H65/board.enet --scope service --context cases/H65/conditions.json --json > reports/H65.json
+exit=0
+### verify A12
+$ python3 -B -m boardguard verify cases/A12/board.enet reports/A12.json --scope service --context cases/A12/conditions.json
+{"consistent": true, "different": [], "verified_scope": "review_only", "input_id": "1cb522dd624af6bdb4fc89289c5e26f97666e26f9f90dda4d01bfe74dd6e213c", "status": "candidate", "hardware_verified": false}
+exit=0
+### verify B70
+$ python3 -B -m boardguard verify cases/B70/board.enet reports/B70.json --scope service --context cases/B70/conditions.json
+{"consistent": true, "different": [], "verified_scope": "review_only", "input_id": "de38f011acdfcf94d67048f35eab703b2e2b23336704e03841c28928af5997fd", "status": "risk", "hardware_verified": false}
+exit=0
+### verify C24
+$ python3 -B -m boardguard verify cases/C24/board.enet reports/C24.json --scope service --context cases/C24/conditions.json
+{"consistent": true, "different": [], "verified_scope": "review_only", "input_id": "477e99c4f0fd70c0fb84036291e95311a0bbe6eba7355b49b354425e5f173413", "status": "candidate", "hardware_verified": false}
+exit=0
+### verify D93
+$ python3 -B -m boardguard verify cases/D93/board.enet reports/D93.json --scope service --context cases/D93/conditions.json
+{"consistent": true, "different": [], "verified_scope": "review_only", "input_id": "b0d6e1703bae5f1e31ea03b36aec49b32bb3f0ec73193c54d951fd304f81a14a", "status": "unknown", "hardware_verified": false}
+exit=0
+### verify E41
+$ python3 -B -m boardguard verify cases/E41/board.enet reports/E41.json --scope service --context cases/E41/conditions.json
+{"consistent": true, "different": [], "verified_scope": "review_only", "input_id": "5e6f1a8f8f8e7483b41f46f41c4e166005e5e3f5c4debdeda19761589db51127", "status": "candidate", "hardware_verified": false}
+exit=0
+### verify F53
+$ python3 -B -m boardguard verify cases/F53/board.enet reports/F53.json --scope service --context cases/F53/conditions.json
+{"consistent": true, "different": [], "verified_scope": "review_only", "input_id": "5116deac65b5faf7365720276acba745741950e949c35c812fd01dbde874aa05", "status": "risk", "hardware_verified": false}
+exit=0
+### verify G28
+$ python3 -B -m boardguard verify cases/G28/board.enet reports/G28.json --scope service --context cases/G28/conditions.json
+{"consistent": true, "different": [], "verified_scope": "review_only", "input_id": "0bb2e518bbb70b2f8aa2e642f1da702d57a1f4897d32bbdade78fbd9139236bb", "status": "unknown", "hardware_verified": false}
+exit=0
+### verify H65
+$ python3 -B -m boardguard verify cases/H65/board.enet reports/H65.json --scope service --context cases/H65/conditions.json
+{"consistent": true, "different": [], "verified_scope": "review_only", "input_id": "d870d15ecffa2a37f14054f52391bfb45205817580f1110801bab5c836aaae40", "status": "risk", "hardware_verified": false}
+exit=0

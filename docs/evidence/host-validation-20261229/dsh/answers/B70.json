@@ -1,0 +1,10 @@
+{
+  "input_id": "de38f011acdfcf94d67048f35eab703b2e2b23336704e03841c28928af5997fd",
+  "overall_status": "risk",
+  "manual": "risk",
+  "candidate_ports": [],
+  "single_access_losses": [],
+  "unresolved": [],
+  "hardware_verified": false,
+  "action": "RESTORE_BOOT_ACCESS"
+}

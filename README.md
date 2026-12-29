@@ -65,6 +65,8 @@ python3 -m boardguard review examples/s3/repaired.enet --context examples/s3/fac
 python3 -m boardguard verify examples/s3/repaired.enet factory-review.json --context examples/s3/field.json
 ```
 
-第二条预期返回退出码 3。工程没有变化，但现场条件已改变，旧结论不适用。换回 factory 时应返回 0。宿主可复用[项目 Skill](.agents/skills/boardguard/SKILL.md)、[MCP 接入说明](docs/agents.md)和同一套 CLI。尚未将任一宿主记为独立通过。
+第二条预期返回退出码 3。工程没有变化，但现场条件已改变，旧结论不适用。换回 factory 时应返回 0。宿主可复用[项目 Skill](.agents/skills/boardguard/SKILL.md)、[MCP 接入说明](docs/agents.md)和同一套 CLI。
+
+2026-12-29 同题实跑中，DSH、Kimi Code、MiniMax Code、ZCode 使用 MiniMax-M4，各完成八例 CLI 审查与复验，结构化答案各为 8/8，输入未改动。ZCode 有一次输出目录违规和一次非主任务的标题生成错误，因此尚不能算执行约束全部通过。[原始报告、失败记录、边界和复现办法](docs/evidence/host-validation-20261229/README.md)。这轮覆盖一家模型提供方；Skill 自动发现、原生 MCP 和跨会话交接仍需单独验收。
 
 [输入约定与边界](docs/format.md) · [试验记录](docs/validation.md) · [逐项目标](docs/acceptance.md) · [工程规则和原厂依据](docs/s3.md)
