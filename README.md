@@ -8,7 +8,7 @@
 
 在自动下载不可用、只能手动操作的 ESP32-S3 上，两组数据线都可能接对，却共用一个按不到的 BOOT 键。BoardGuard 从工程查出网络，从操作者确认按键和工装能否接触，再找出会同时阻断两条路径的条件。每项判断带有引脚、网络、证据来源和复查建议。
 
-当前版本聚焦 ESP32-S3-WROOM-1 / 1U。工程只读，支持单图页文件夹工程、ENET、可选 PCB 焊盘分网及 BOM。模型负责选择专项与追问顺序。规则负责核对电气证据和重算结果。静态候选仍须实板验证。
+当前版本聚焦 ESP32-S3-WROOM-1 / 1U。审查保持工程只读，支持单图页文件夹工程、ENET、可选 PCB 焊盘分网及 BOM。新增 USB-C 单面数据线反接的受控修复：先预览并确认，再生成独立副本、回读复验或恢复原版。模型负责选择专项与追问顺序。规则负责核对电气证据和重算结果。静态候选仍须实板验证。
 
 ## 一分钟跑完第一个例子
 
@@ -38,6 +38,14 @@ python3 -m boardguard compare examples/s3/fault.enet examples/s3/regression.enet
 ```
 
 第一条可以输入 y、n 或回车。第二条中原版 GPIO46 接高，GPIO0 上拉仍允许普通 SPI 启动，联合下载条件受阻。改版解除这个问题。第三条的改版同时引入 USB-C 的 B6、B7 反接。即使 UART0 仍有候选路径，报告也会指出 J1 的新增风险及目标网络。删除接口或丢失证据会列为无法核实。工具没有写回工程。
+
+## 预览修复、生成副本与恢复
+
+```bash
+python3 -m boardguard plan-usb examples/usb-repair/S3-Service.eprj3 --connector J1 --context examples/s3/service.json
+```
+
+该例的 J1.B6、J1.B7 反接。预览会给出两处目标网络、其余 24 个引脚不变的核对结果，以及绑定工程和工况的确认摘要。核对后用 `apply-usb` 生成备份与修正副本，`check-repair` 重读复验，`restore` 恢复到新目录。[完整复现步骤](docs/repair.md)。源工程始终保留，MCP 只提供预览。
 
 ## 用自然语言选择专项
 

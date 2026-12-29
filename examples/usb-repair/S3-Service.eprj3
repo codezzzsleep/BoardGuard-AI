@@ -1,0 +1,36 @@
+{
+  "name": "S3-Service",
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "a0d0000000000001": {
+        "uuid": "a0d0000000000001",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "a0d0000000000002": {
+        "uuid": "a0d0000000000002",
+        "name": "Main",
+        "board": "a0d0000000000001",
+        "source": "",
+        "version": "1798512000000",
+        "updateTime": 1798512000000
+      }
+    },
+    "sheets": {
+      "a0d0000000000003": {
+        "uuid": "a0d0000000000003",
+        "title": "P1",
+        "schematic_uuid": "a0d0000000000002",
+        "zIndex": 1,
+        "source": "",
+        "version": "1798512000000",
+        "updateTime": 1798512000000
+      }
+    },
+    "pcbs": {},
+    "panels": {}
+  }
+}

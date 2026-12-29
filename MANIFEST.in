@@ -1,0 +1,6 @@
+include README.md
+recursive-include docs *.md *.json *.jsonl
+recursive-include examples *.eprj3 *.esch2 *.enet *.json *.csv
+recursive-include tools *.py *.cjs
+recursive-include tests *.py
+include .agents/skills/boardguard/SKILL.md

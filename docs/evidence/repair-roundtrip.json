@@ -1,0 +1,46 @@
+{
+  "verify": {
+    "approval": "73ade363b2f5228b9d81bed041a42683f74c3d510f9992b1638013f7facc64cf",
+    "target_resolved": true,
+    "review_status": "candidate",
+    "maintenance": "candidate",
+    "review_clean": true,
+    "checked_pins": 26,
+    "unchanged_pins": 24,
+    "format_validation": {
+      "backup": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "candidate": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      }
+    },
+    "editor_reopened": false,
+    "hardware_verified": false
+  },
+  "restore": {
+    "restored": true,
+    "byte_identical": true,
+    "input_id": "662e67daf09f418d8dcc5b4dee029ec6581bbd356408c9ef62d36006f1f85bf1",
+    "review_status": "risk",
+    "format_validation": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    "approval": "73ade363b2f5228b9d81bed041a42683f74c3d510f9992b1638013f7facc64cf"
+  }
+}

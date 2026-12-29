@@ -7,6 +7,7 @@ from typing import Any, Literal
 from .netlist import InputError, load_bom
 from .project import open_project
 from .review import compare, inspect
+from .repair import propose
 
 Scope = Literal["both", "boot", "service", "uart", "usb"]
 
@@ -51,6 +52,11 @@ def server(root: Path):
         first = boardguard_review(before, scope, context, before_bom or bom)
         last = boardguard_review(after, scope, context, bom)
         return {"diff": compare(first, last), "before": first, "after": last}
+
+    @app.tool(annotations=readonly)
+    def boardguard_plan_usb(project:str,connector:str,context:dict|None=None)->dict[str,Any]:
+        """只读预览独立单页工程的 USB-C 单面差分对互换。把计划交给用户核对，不自动批准，不写工程。"""
+        return propose(local(project),connector,context).preview()
 
     return app
 

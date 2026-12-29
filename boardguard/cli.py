@@ -9,6 +9,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from . import repair
 from .agent import LocalPlanner, plan, prioritize
 from .capture import capture
 from .netlist import InputError, content, load_bom, unique_fields
@@ -26,6 +27,7 @@ def arguments():
         prog="boardguard", description="嘉立创 EDA · ESP32-S3 静态审查"
     )
     commands = parser.add_subparsers(dest="action", required=True)
+    repair.add_commands(commands)
     cap = commands.add_parser("capture", help="从指定、已打开的原理图会话只读导出 ENET")
     cap.add_argument("--session", required=True)
     cap.add_argument("--executable", default="lceda-pro")
@@ -110,6 +112,9 @@ def verify(old, current):
 
 
 def run(args):
+    if getattr(args, "repair",False):
+        print(json.dumps(repair.run_command(args,read_json),ensure_ascii=False,indent=2))
+        return 0
     if args.action == "capture":
         print(
             json.dumps(capture(args.session, args.destination, args.executable), ensure_ascii=False)

@@ -72,7 +72,7 @@ def save(file, obj):
     file.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
 
 
-def render(project):
+def render(project, root=ROOT):
     board, schematic, sheet = [f"a0d00000000000{i:02x}" for i in (1, 2, 3)]
     version = "1798512000000"
     description = {
@@ -105,7 +105,7 @@ def render(project):
             "panels": {},
         },
     }
-    save(ROOT / "S3-Service.eprj3", description)
+    save(root / "S3-Service.eprj3", description)
     out = []
 
     def record(kind, uid, **data):
@@ -281,7 +281,7 @@ def render(project):
                 yAxisDirection="up",
             )
             attr(wire, "NET", pin["net"], x=cx + 95, y=y)
-    file = ROOT / "sch" / "Main" / "P1.esch2"
+    file = root / "sch" / "Main" / "P1.esch2"
     file.parent.mkdir(exist_ok=True, parents=True)
     file.write_text("\n".join(out) + "\n", encoding="utf-8")
 
@@ -299,6 +299,7 @@ if __name__ == "__main__":
         if num in ("B6", "B7"):
             pin["net"] = "USB_P" if num == "B7" else "USB_N"
     save(ROOT / "regression.enet", swapped)
+    render(swapped, ROOT.parent / "usb-repair")
     (ROOT / "bom.csv").write_text(
         "Designator,Manufacturer Part\n"
         + "".join(

@@ -30,7 +30,7 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
         ):
             await session.initialize()
             tools = (await session.list_tools()).tools
-            self.assertEqual({t.name for t in tools}, {"boardguard_review", "boardguard_compare"})
+            self.assertEqual({t.name for t in tools}, {"boardguard_review", "boardguard_compare", "boardguard_plan_usb"})
             self.assertTrue(all(t.annotations.readOnlyHint for t in tools))
             ctx = json.loads((ROOT / "field.json").read_text())
             result = await session.call_tool(
@@ -58,3 +58,28 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
             result = await session.call_tool("boardguard_review", {"project": "../other.enet"})
             self.assertTrue(result.isError)
             self.assertIn("授权目录", result.content[0].text)
+
+    async def test_repair_preview_is_read_only(self):
+        from mcp import ClientSession, StdioServerParameters
+        from mcp.client.stdio import stdio_client
+        from boardguard.repair import snapshot
+
+        source = ROOT.parent / "usb-repair"
+        original = snapshot(source / "S3-Service.eprj3")
+        params = StdioServerParameters(
+            command=sys.executable,
+            args=["-m", "boardguard.mcp_server", "--root", str(source)],
+            env={"PYTHONPATH": os.environ.get("PYTHONPATH", "")},
+        )
+        async with (stdio_client(params) as (reader, writer),
+                    ClientSession(reader, writer) as session):
+            await session.initialize()
+            result = await session.call_tool(
+                "boardguard_plan_usb",
+                {"project": "S3-Service.eprj3", "connector": "J1",
+                 "context": json.loads((ROOT / "service.json").read_text())},
+            )
+            self.assertFalse(result.isError)
+            self.assertFalse(result.structuredContent["written"])
+            self.assertEqual({e["pin"] for e in result.structuredContent["plan"]["edits"]}, {"B6", "B7"})
+            self.assertEqual(snapshot(source / "S3-Service.eprj3"), original)

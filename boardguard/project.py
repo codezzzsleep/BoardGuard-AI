@@ -94,11 +94,12 @@ def _pin_location(part, pin):
     return _coordinate(part["x"] + x, part["y"] + y)
 
 
-def _connections(page, attrs, terminals, flags):
+def _connections(page, attrs, terminals, flags, *, editable=None):
     """Join endpoints and T's, not unmarked crossings. A net label names the wire."""
     links = {}
     labels = defaultdict(set)
     spans = []
+    wires = []
 
     def root(p):
         links.setdefault(p, p)
@@ -127,6 +128,7 @@ def _connections(page, attrs, terminals, flags):
             raise InputError("请为含斜线的图页导出 ENET")
         join(a, b)
         spans.append((a, b))
+        wires.append((group,d))
         label = attrs[group].get("NET")
         if label:
             if not isinstance(label, str):
@@ -146,6 +148,31 @@ def _connections(page, attrs, terminals, flags):
     groups = defaultdict(list)
     for p, endpoints in terminals.items():
         groups[root(p)].extend(endpoints)
+    if editable is not None:
+        # Only a single pin with one isolated, unlocked wire and one explicit
+        # label can be edited. Do not detach power flags, T junctions or buses.
+        segments = defaultdict(list)
+        labels_by_wire = defaultdict(list)
+        group_uses = defaultdict(int)
+        for (a,b),(wire,line) in zip(spans,wires):
+            segments[root(a)].append((a,b,wire,line))
+            group_uses[wire]+=1
+        for ident,(kind,d) in page.items():
+            if kind=="ATTR" and d.get("key")=="NET":
+                labels_by_wire[d["parentId"]].append((ident,d))
+        power={root(p) for p,_ in flags}
+        for key,nodes in groups.items():
+            if len(nodes)!=1 or key in power or len(segments[key])!=1:
+                continue
+            a,b,wire,line=segments[key][0]
+            if (group_uses[wire]!=1 or len(labels_by_wire[wire])!=1 or a==b
+                    or not (a in terminals or b in terminals)):
+                continue
+            ident,label=labels_by_wire[wire][0]
+            if not label.get("value") or any(obj.get("locked") or obj.get("groupId")
+                                  for obj in (page[wire][1],line,label)):
+                continue
+            editable[nodes[0]]=ident
     result = {}
     for key, nodes in groups.items():
         labels_here = names[key]
@@ -159,7 +186,7 @@ def _connections(page, attrs, terminals, flags):
     return result
 
 
-def _sheet(raw, uid, schematic):
+def _sheet(raw, uid, schematic, *, editable=None):
     docs = _documents(raw, {"SCH_PAGE", "DEVICE", "SYMBOL"})
     if ("SCH_PAGE", uid) not in docs:
         raise InputError("图页与工程索引 UUID 不匹配")
@@ -228,7 +255,12 @@ def _sheet(raw, uid, schematic):
             terminals[point].append((ref, number))
     if not parts or not all(pins.values()):
         raise InputError("存在无法解析的器件或空符号，请导出 ENET")
-    nets = _connections(page, attrs, terminals, flags)
+    nets = _connections(page, attrs, terminals, flags, editable=editable)
+    if editable is not None:
+        for node in list(editable):
+            symbol=page[parts[node[0]][0]][1]
+            if symbol.get("locked") or symbol.get("groupId"):
+                del editable[node]
     return {
         ref: Part(
             item, ref, props, tuple(Pin(n, name, nets[ref, n]) for n, name in pins[ref].items())

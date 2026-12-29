@@ -698,6 +698,7 @@
       <nav class="chooser" id="cases" aria-label="切换审查场景"></nav>
       <div id="overview" aria-live="polite"></div>
       <div id="diff"></div>
+      <div id="repair"></div>
       <section class="panel" id="evidence">
         <div class="pad between">
           <h2>逐项证据</h2>
@@ -1051,6 +1052,13 @@
               .join("") || "<p>该范围内没有问题记录变化。</p>") +
             "</section>"
           : "";
+        $("repair").innerHTML = r.repair
+          ? '<section class="panel pad"><h2>受控修复记录</h2><p>仅生成独立副本，源工程保持原样。目标数据口已复验；现场维护条件请另行核对。</p>' +
+            r.repair.edits.map((e) => '<p><b>' + esc(r.repair.connector + '.' + e.pin) + '</b>　' + esc(e.from) + ' → ' + esc(e.to) + '</p>').join('') +
+            '<p>逐脚核对 ' + esc(r.repair.checked_pins) + ' 脚，其中 ' + esc(r.repair.unchanged_pins) + ' 脚未变。</p><p>' +
+            (r.repair.format_validation ? '嘉立创格式校验：已通过，提示见 JSON 记录。' : '嘉立创格式校验：未执行。') +
+            ' 编辑器重开：未验证。实板：未验证。</p><p class="hint">本页是生成时的记录。核对当前文件请运行 check-repair；恢复原版请用 restore 生成新目录。</p></section>'
+          : '';
         $("filters").innerHTML =
           ["all", "risk", "unknown", "candidate"]
             .map(

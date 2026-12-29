@@ -10,6 +10,8 @@
 - 审查完成返回 0，风险或待确认由 `status`、`checks` 和 `diff.clean` 表示。输入或运行错误返回 2。`verify` 在记录不一致时返回 3。它只复核单次审查的确定性字段，不验证签名、模型来源或比较报告。复查 `ask` 输出须传实际执行的专项，交互补答后应使用最终工况。
 - `input_id` 由工程、PCB、BOM 的内容摘要和规范化的工况、目标位号、规则版本、专项计算。变化后必须重算。模型元数据不参与工程判断。
 
+`plan-usb` 只读预览。`apply-usb` 在确认摘要匹配后生成独立备份与修正副本，`check-repair` 重读两版，`restore` 恢复到新目录；均不覆盖源工程。边界与步骤见[受控修复](repair.md)。
+
 ## MCP stdio
 
 ```bash
@@ -30,12 +32,14 @@ boardguard-mcp --root /absolute/path/to/examples/s3
 }
 ```
 
-服务只提供两个只读工具，无写回、外部进程或网络调用。工具参数使用授权目录内的相对路径，解析真实路径后检查目录边界。服务不代表宿主的隐私政策。如宿主使用云模型，工具返回的工程信息可能发送给其提供方。
+服务只提供三个只读工具，无写回、外部进程或网络调用。工具参数使用授权目录内的相对路径，解析真实路径后检查目录边界。服务不代表宿主的隐私政策。如宿主使用云模型，工具返回的工程信息可能发送给其提供方。
 
 | 工具 | 参数示例 |
 |---|---|
 | `boardguard_review` | `{"project":"S3-Service.eprj3","scope":"service","context":{"access":{"SW1":false,"TP1":false,"SW2":true,"J1":true,"J2":true}}}` |
 | `boardguard_compare` | `{"before":"fault.enet","after":"regression.enet","scope":"both","context":{"access":{"SW1":true,"SW2":true,"J1":true,"J2":true}}}` |
+
+`boardguard_plan_usb` 参数为 `project`、`connector` 和可选 `context`，返回方案和确认摘要，不执行写入。
 
 ## 同题复现
 
