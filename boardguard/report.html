@@ -1,0 +1,1243 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"
+    />
+    <title>BoardGuard AI · 工程审查</title>
+    <style>
+      :root {
+        --ink: #172e32;
+        --muted: #597075;
+        --line: #dce5e4;
+        --sea: #006e60;
+        --paper: #f4f7f7;
+        --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        color: var(--ink);
+        font:
+          14px/1.65 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          "PingFang SC",
+          "Noto Sans CJK SC",
+          "Microsoft Yahei",
+          sans-serif;
+        background: var(--paper);
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      select {
+        cursor: pointer;
+      }
+      button {
+        background: none;
+        border: none;
+        padding: 0;
+      }
+      button:hover {
+        filter: brightness(0.94);
+      }
+      button:focus-visible,
+      input:focus-visible,
+      summary:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #059c96;
+        outline-offset: 2px;
+      }
+      header {
+        background: white;
+        border-bottom: 1px solid var(--line);
+      }
+      .wrap {
+        width: min(1140px, 92%);
+        margin: auto;
+      }
+      .bar,
+      .row,
+      .bar .brand,
+      .links,
+      .filters,
+      .chooser,
+      .tag,
+      .file {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .bar {
+        justify-content: space-between;
+        min-height: 68px;
+      }
+      .brand {
+        font: 700 20px system-ui;
+        letter-spacing: -0.65px;
+      }
+      .brand svg {
+        width: 32px;
+      }
+      .brand b {
+        color: var(--sea);
+        font-weight: 650;
+      }
+      .sub {
+        font-size: 12px;
+        color: var(--muted);
+        letter-spacing: 0;
+      }
+      .pale {
+        color: var(--muted);
+      }
+      .outline,
+      select,
+      .action,
+      input {
+        background: #fff;
+        border: 1px solid #cad8d7;
+        border-radius: 8px;
+        padding: 8px 14px;
+        font-size: 13px;
+        min-height: 37px;
+      }
+      .action {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        background: var(--ink);
+        color: white;
+        border-color: var(--ink);
+      }
+      .action svg {
+        width: 16px;
+      }
+      main {
+        padding: 32px 0;
+      }
+      .intro {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .eyebrow {
+        font: 600 11px var(--mono);
+        letter-spacing: 1.2px;
+        color: var(--sea);
+        text-transform: uppercase;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(23px, 2.45vw, 34px);
+        line-height: 1.38;
+        letter-spacing: -0.75px;
+        margin: 8px 0 6px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 1.45;
+      }
+      h3 {
+        font-size: 16px;
+      }
+      .file {
+        flex-wrap: wrap;
+        gap: 5px 17px;
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 9px;
+      }
+      .file code {
+        color: var(--ink);
+      }
+      code {
+        font: 13px/1.45 var(--mono);
+      }
+      .chooser {
+        gap: 6px;
+        flex-wrap: wrap;
+        border-bottom: 1px solid var(--line);
+        margin: 24px 0 18px;
+      }
+      .chooser button {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        border-bottom: 3px solid transparent;
+        padding: 10px 16px 13px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .chooser button[aria-pressed="true"] {
+        color: var(--sea);
+        font-weight: 650;
+        border-color: currentColor;
+      }
+      .chooser button:hover {
+        background: #e7eeee;
+      }
+      .n {
+        font: 11px var(--mono);
+        opacity: 0.8;
+      }
+      .panel {
+        background: white;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        box-shadow: 0 2px 2px #1b403203;
+        overflow: hidden;
+        margin: 16px 0;
+      }
+      .risk {
+        --tone: #b13528;
+        --soft: #fff0ec;
+        --tint: #ffd1c5;
+      }
+      .unknown,
+      .unverified {
+        --tone: #8a5705;
+        --soft: #fff6dd;
+        --tint: #f2d58a;
+      }
+      .candidate,
+      .confirmed,
+      .resolved {
+        --tone: #007562;
+        --soft: #e3f7ee;
+        --tint: #a3ddca;
+      }
+      .retained,
+      .added {
+        --tone: #b13528;
+        --soft: #fff0ec;
+        --tint: #ffd1c5;
+      }
+      .tag {
+        display: inline-flex;
+        background: var(--soft);
+        color: var(--tone);
+        font-size: 12px;
+        font-weight: 600;
+        gap: 6px;
+        border-radius: 6px;
+        padding: 4px 10px;
+        white-space: nowrap;
+      }
+      .tag:before,
+      .dot {
+        content: "";
+        display: inline-block;
+        border-radius: 50%;
+        width: 7px;
+        height: 7px;
+        background: var(--tone);
+      }
+      .between {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .overview {
+        padding: 22px 25px;
+      }
+      .overview h2 {
+        font-size: 22px;
+        margin: 9px 0 4px;
+      }
+      .overview p {
+        color: var(--muted);
+      }
+      .stats {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .stat {
+        font-size: 13px;
+        color: var(--muted);
+        border-left: 1px solid var(--line);
+        padding: 0 14px;
+        display: grid;
+        gap: 2px;
+      }
+      .stat b {
+        font: 600 25px var(--mono);
+        color: var(--ink);
+      }
+      .graph {
+        display: grid;
+        grid-template-columns: minmax(0, 1.85fr) minmax(270px, 1fr);
+        border-top: 1px solid var(--line);
+      }
+      .diagram {
+        min-width: 0;
+        padding: 21px 25px;
+        background-color: #f8fbfa;
+        background-image: radial-gradient(#dbe6e5 0.78px, transparent 0.8px);
+        background-size: 14px 14px;
+      }
+      .topology {
+        display: grid;
+        grid-template-columns: 1fr 1.05fr 1fr;
+        gap: 34px;
+        position: relative;
+        align-items: center;
+        margin: 14px 0;
+      }
+      .column {
+        display: grid;
+        position: relative;
+        gap: 10px;
+        min-width: 0;
+      }
+      .block {
+        display: block;
+        text-align: left;
+        padding: 10px 12px;
+        background: white;
+        border: 1px solid var(--tint);
+        border-radius: 9px;
+        box-shadow: 0 2px 4px #07242106;
+        width: 100%;
+        min-width: 0;
+      }
+      .block:hover,
+      .block.chosen {
+        outline: 2px solid var(--tone);
+        outline-offset: 1px;
+      }
+      .block b,
+      .block small,
+      .block span {
+        display: block;
+      }
+      .block b {
+        font-size: 14px;
+      }
+      .block small {
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 1px;
+      }
+      .block span {
+        font-size: 12px;
+        color: var(--tone);
+        font-weight: 600;
+      }
+      .block span:before {
+        content: "";
+        display: inline-block;
+        border-radius: 50%;
+        width: 7px;
+        height: 7px;
+        background: var(--tone);
+        margin-right: 6px;
+      }
+      .block.end {
+        background: var(--soft);
+        padding: 17px 12px;
+      }
+      #wires {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        color: #97b3b0;
+      }
+      .hint {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .insight {
+        padding: 22px 24px;
+        border-left: 1px solid var(--line);
+      }
+      .insight h3 {
+        font-size: 18px;
+        margin: 7px 0 8px;
+      }
+      .insight p {
+        margin: 6px 0 10px;
+        line-height: 1.85;
+      }
+      .insight select {
+        width: 100%;
+        max-width: 100%;
+        font-size: 13px;
+      }
+      .try {
+        border-top: 1px solid var(--line);
+        padding-top: 13px;
+        margin-top: 16px;
+      }
+      .try label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 7px;
+      }
+      #trial {
+        margin: 9px 0 0;
+        line-height: 1.7;
+        min-height: 25px;
+      }
+      .explainer {
+        background: #eaf4f0;
+        color: #255951;
+        border-radius: 9px;
+        font-size: 13px;
+        padding: 12px 15px;
+        margin: 12px 0;
+      }
+      .pad {
+        padding: 20px 25px;
+      }
+      .change {
+        display: grid;
+        grid-template-columns: auto 1fr 1.2fr;
+        gap: 16px;
+        align-items: center;
+        padding: 12px 0;
+        border-top: 1px solid var(--line);
+        text-align: left;
+        width: 100%;
+      }
+      .change:first-of-type {
+        margin-top: 14px;
+      }
+      .change:hover,
+      .check:hover {
+        background: #f5f9f9;
+      }
+      .filters {
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .filters button {
+        border-radius: 7px;
+        padding: 5px 10px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .filters button[aria-pressed="true"] {
+        background: #deefea;
+        color: var(--sea);
+        font-weight: 600;
+      }
+      .filters input {
+        width: 190px;
+      }
+      .results {
+        display: grid;
+        grid-template-columns: minmax(285px, 0.86fr) minmax(0, 1.5fr);
+        border-top: 1px solid var(--line);
+      }
+      .list {
+        max-height: 490px;
+        overflow: auto;
+        overscroll-behavior: contain;
+      }
+      .check {
+        padding: 14px 19px;
+        border-bottom: 1px solid #e9efef;
+        text-align: left;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 9px;
+        border-left: 3px solid transparent;
+      }
+      .check[aria-pressed="true"] {
+        border-left-color: var(--sea);
+        background: #edf6f3;
+        font-weight: 600;
+      }
+      .detail {
+        border-left: 1px solid var(--line);
+        padding: 21px 24px;
+        min-width: 0;
+      }
+      .detail p {
+        margin: 9px 0 12px;
+      }
+      .detail h3 {
+        font-size: 17px;
+      }
+      .detail .old {
+        border-left: 3px solid #afbab7;
+        padding: 9px 12px;
+        background: #f4f7f7;
+        font-size: 13px;
+      }
+      table {
+        font-size: 13px;
+        width: 100%;
+        text-align: left;
+        border-collapse: collapse;
+        margin: 12px 0;
+      }
+      th,
+      td {
+        padding: 7px 9px;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        background: #f4f7f7;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      td {
+        font-family: var(--mono);
+      }
+      td:last-child {
+        color: var(--sea);
+        font-weight: 600;
+      }
+      a {
+        color: var(--sea);
+        text-underline-offset: 3px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      details p {
+        margin: 10px 0;
+      }
+      pre {
+        white-space: pre-wrap;
+        word-break: break-all;
+        background: var(--paper);
+        padding: 12px;
+        border-radius: 6px;
+      }
+      footer {
+        text-align: center;
+        color: var(--muted);
+        font-size: 12px;
+        padding: 6px 10px 26px;
+      }
+      @media (max-width: 850px) {
+        .graph,
+        .results {
+          grid-template-columns: 1fr;
+        }
+        .insight,
+        .detail {
+          border-left: 0;
+          border-top: 1px solid var(--line);
+        }
+        .list {
+          max-height: 220px;
+        }
+        .stats,
+        .bar .sub {
+          display: none;
+        }
+        .chooser button {
+          padding: 8px 12px;
+        }
+      }
+      @media (max-width: 580px) {
+        .wrap {
+          width: 93%;
+        }
+        main {
+          padding: 22px 0;
+        }
+        .bar {
+          min-height: 57px;
+        }
+        .bar .brand {
+          font-size: 17px;
+          gap: 7px;
+        }
+        .brand svg {
+          width: 27px;
+        }
+        .action {
+          font-size: 12px;
+          padding: 6px 10px;
+        }
+        .links {
+          gap: 6px;
+        }
+        #print {
+          display: none;
+        }
+        .chooser {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 4px;
+          margin-top: 15px;
+        }
+        .chooser button {
+          justify-content: center;
+          font-size: 13px;
+          padding: 8px 2px;
+          gap: 5px;
+        }
+        .overview,
+        .pad,
+        .insight,
+        .detail,
+        .diagram {
+          padding: 16px;
+        }
+        .overview h2 {
+          font-size: 18px;
+        }
+        .topology {
+          gap: 14px;
+          grid-template-columns: 1fr 1.18fr 1fr;
+        }
+        .block,
+        .block.end {
+          padding: 9px 5px;
+        }
+        .block b {
+          font-size: 12px;
+        }
+        .block small,
+        .block span {
+          font-size: 11px;
+        }
+        .block span:before {
+          display: none;
+        }
+        .change {
+          grid-template-columns: auto 1fr;
+          gap: 6px 12px;
+        }
+        .change .pale {
+          grid-column: 2;
+        }
+        .filters input {
+          width: 100%;
+        }
+        th,
+        td {
+          padding: 6px;
+          font-size: 12px;
+        }
+      }
+      @media print {
+        .links,
+        .filters,
+        .list,
+        .try,
+        .chooser {
+          display: none;
+        }
+        .panel,
+        .detail,
+        .block {
+          break-inside: avoid;
+        }
+        .wrap {
+          width: 100%;
+        }
+        .results {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="#006e60" />
+            <path d="M18 5 29 10V18C29 24 24 28 18 31 12 28 7 24 7 18V10Z" stroke="#fff" stroke-width="1.8" />
+            <path
+              d="M12 17H16L18 20 24 13"
+              stroke="#a1fbd1"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="12" cy="17" r="1.9" fill="white" /></svg
+          ><span>BoardGuard <b>AI</b></span
+          ><span class="sub">工程审查报告</span>
+        </div>
+        <div class="links">
+          <button class="outline" id="print">打印当前视图</button
+          ><button class="action" id="download">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M10 2v10m-4-4 4 4 4-4M3 12v4h14v-4" /></svg
+            >导出 JSON
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="intro"></div>
+      <nav class="chooser" id="cases" aria-label="切换审查场景"></nav>
+      <div id="overview" aria-live="polite"></div>
+      <div id="diff"></div>
+      <section class="panel" id="evidence">
+        <div class="pad between">
+          <h2>逐项证据</h2>
+          <div class="filters" id="filters"></div>
+        </div>
+        <div class="results">
+          <div class="list" id="list"></div>
+          <article class="detail" id="detail"></article>
+        </div>
+      </section>
+      <div id="trace"></div>
+      <footer>
+        BoardGuard AI　·　仅核对指定条件下的静态证据，未实测波形、烧录或整机可靠性。<br />报告在本地运行，点击资料链接时才会访问外部网站。
+      </footer>
+    </main>
+    <script id="data" type="application/json">
+      <!--BOARDGUARD_DATA-->
+    </script>
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id);
+      const cases = JSON.parse($("data").textContent);
+      const labels = {
+        candidate: "静态候选",
+        risk: "发现风险",
+        unknown: "待核实",
+        retained: "保留",
+        added: "新增",
+        resolved: "消失",
+        unverified: "无法核实",
+        confirmed: "补证确认",
+      };
+      const scopes = {
+        boot: "正常启动",
+        service: "手动维护",
+        both: "启动与手动维护",
+        usb: "USB 手动维护",
+        uart: "UART0 手动维护",
+      };
+      const esc = (x) =>
+        String(x ?? "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#39;");
+      const tag = (s) => '<span class="tag ' + s + '">' + esc(labels[s] || "缺记录") + "</span>";
+      const attr = (value) => ' aria-pressed="' + (value ? "true" : "false") + '"';
+      const check = (id) => r.checks.find((c) => c.id === id);
+      const access = (x) => (x === null ? "未确认" : x ? "可达" : "不可达");
+      const state = (x) => (x === null ? "unknown" : x ? "candidate" : "risk");
+      const text = (s) => ({ candidate: "有候选路径", risk: "流程受阻", unknown: "证据不足" })[s];
+      const net = (e) => (e.net === null ? "缺脚" : e.net || "空网");
+      const qname = (x) => (x.field === "io46_low" ? "GPIO46" : x.field.slice(7));
+      const cutName = (names) => names.join(" + ");
+      let r, selected, filter, query;
+      function draw() {
+        const root = $("graph"),
+          svg = $("wires");
+        if (!svg) return;
+        const cols = [...root.querySelectorAll(".column")];
+        const pos = root.getBoundingClientRect();
+        let lines = "";
+        for (let i = 0; i < cols.length - 1; i++) {
+          const src = [...cols[i].children],
+            dest = [...cols[i + 1].children];
+          const x0 = src[0].getBoundingClientRect().right - pos.left,
+            x1 = dest[0].getBoundingClientRect().left - pos.left;
+          const mid = (x0 + x1) / 2,
+            ys = [];
+          for (const el of [...src, ...dest]) {
+            const b = el.getBoundingClientRect(),
+              y = b.top - pos.top + b.height / 2;
+            ys.push(y);
+            const x = src.includes(el) ? x0 : x1;
+            lines +=
+              '<path d="M' +
+              x +
+              " " +
+              y +
+              "H" +
+              mid +
+              '" stroke="currentColor" fill="none" stroke-width="1.6"/>';
+            lines += '<circle cx="' + x + '" cy="' + y + '" r="2.5" fill="currentColor"/>';
+          }
+          lines +=
+            '<path d="M' +
+            mid +
+            " " +
+            Math.min(...ys) +
+            "V" +
+            Math.max(...ys) +
+            '" stroke="currentColor" stroke-width="1.6"/>';
+        }
+        svg.innerHTML = lines;
+      }
+      function node(c, name, caption, status, verdict, end = false) {
+        return (
+          '<button data-code="' +
+          esc(c.id) +
+          '" class="block ' +
+          status +
+          (end ? " end" : "") +
+          '"><b>' +
+          esc(name) +
+          "</b><small>" +
+          esc(caption) +
+          "</small><span>" +
+          esc(verdict) +
+          "</span></button>"
+        );
+      }
+      function diagram() {
+        const route = r.route;
+        if (!route) return "";
+        let entries = route.groups[2].contacts
+          .map((port) => {
+            const c = check("s3.port." + port.ref);
+            const s = [c.status, state(port.access)];
+            const grade = s.includes("risk") ? "risk" : s.includes("unknown") ? "unknown" : "candidate";
+            return node(
+              c,
+              c.source === "usb" ? "USB" : "UART0",
+              port.ref + " · " + access(port.access),
+              grade,
+              c.status === "candidate" ? "分网相符" : c.status === "risk" ? "接线风险" : "待查连接",
+            );
+          })
+          .join("");
+        if (!entries) entries = node(check("s3.manual"), "数据接口", "缺少映射", "unknown", "待核实");
+        const controls = route.groups.slice(0, 2).map((g) => {
+          const c = check("s3." + g.role.toLowerCase() + "_access");
+          const names = g.contacts.map((x) => x.ref).join(" / ");
+          return node(
+            c,
+            g.role === "BOOT" ? "BOOT" : "复位 EN",
+            names || "未识别",
+            c.status,
+            c.status === "candidate" ? "可操作" : c.status === "risk" ? "操作受阻" : "待确认",
+          );
+        });
+        const strap = check("s3.strap46");
+        controls.push(
+          node(
+            strap,
+            "GPIO46",
+            r.target + ".16 · " + net(strap.evidence[0]),
+            strap.status,
+            strap.status === "candidate" ? "低电平条件" : strap.status === "risk" ? "采样风险" : "待确认",
+          ),
+        );
+        const result = node(
+          check("s3.manual"),
+          "手动维护",
+          r.target + " · S3",
+          route.status,
+          text(route.status),
+          true,
+        );
+        return (
+          '<div class="diagram"><div class="between"><h3>维护路径</h3><span class="hint">点选节点查看引脚</span></div>' +
+          '<div class="topology" id="graph"><svg id="wires" aria-hidden="true"></svg><div class="column">' +
+          entries +
+          '</div><div class="column">' +
+          controls.join("") +
+          '</div><div class="column">' +
+          result +
+          '</div></div><p class="hint">逻辑依赖示意。数据接口任选其一，三个入口条件需同时满足。电源、偏置另见逐项证据。</p></div>'
+        );
+      }
+      function insight() {
+        if (!r.route) return "";
+        const route = r.route,
+          exps = route.experiments;
+        const question = r.questions.find((q) => q.field === r.agent?.first_question) || r.questions[0];
+        let title = "下一步怎么验证",
+          body = check("s3.manual").advice;
+        if (route.restore.length) {
+          title = "最小改动";
+          body = "让 " + route.restore.map(cutName).join(" 或 ") + " 重新可达。随后核对复位时序与通信日志。";
+        } else if (route.status === "unknown" && question) {
+          title = "先确认 " + qname(question);
+          body = question.text;
+        } else if (route.status === "candidate" && route.critical.length) {
+          title = "共同失效点";
+          body =
+            "单独失去 " + route.critical.join(" 或 ") + " 就会切断全部候选路径。请核实装壳后的操作空间。";
+        }
+        let trial = "";
+        if (exps.length) {
+          trial =
+            '<div class="try"><label for="experiment">改变一个条件再看</label><select id="experiment">' +
+            exps
+              .map(
+                (e, i) =>
+                  '<option value="' +
+                  i +
+                  '">' +
+                  esc("假设 " + cutName(e.refs) + (e.access ? " 可达" : " 不可达")) +
+                  "</option>",
+              )
+              .join("") +
+            '</select><div id="trial" aria-live="polite"></div><span class="hint">假设推演不会改变原始记录</span></div>';
+        } else if (route.fixed !== "candidate") {
+          trial = '<div class="try">先核实电气前提。单改入口可达性无法确认路径。</div>';
+        }
+        return (
+          '<aside class="insight"><div class="eyebrow">NEXT CHECK</div><h3>' +
+          esc(title) +
+          "</h3><p>" +
+          esc(body) +
+          "</p>" +
+          trial +
+          "</aside>"
+        );
+      }
+      function experiment() {
+        if (!$("experiment")) return;
+        const item = r.route.experiments[Number($("experiment").value)];
+        $("trial").innerHTML = tag(item.status) + "　" + esc(text(item.status));
+      }
+      function headline() {
+        if (r.diff)
+          return r.diff.clean
+            ? "原问题已消失，本轮未检出新增风险"
+            : r.diff.changes.some((c) => c.kind === "added")
+              ? "改版引入了新风险"
+              : "改版仍有待处理项";
+        if (!r.route) return check("s3.spi").title + " · " + labels[r.status];
+        if (r.route.status === "candidate" && r.status !== "candidate")
+          return "手动维护有候选路径，其他检查仍需处理";
+        if (r.route.status === "candidate") return "当前工况下，手动维护有候选路径";
+        if (r.route.status === "unknown") return "证据不足，暂不能确认手动维护路径";
+        if (check("s3.boot_access").status === "risk") return "BOOT 入口受阻，手动维护不可用";
+        if (check("s3.strap46").status === "risk") return "GPIO46 采样风险，手动维护受阻";
+        return "手动维护路径受阻";
+      }
+      function describe() {
+        if (r.diff)
+          return r.previous.source + "  →  " + r.source + "　·　相同专项与工况，两版分别读取并计算。";
+        if (!r.route) return check("s3.spi").detail;
+        const boot = check("s3.boot_access");
+        if (boot.status !== "candidate")
+          return boot.detail + (boot.status === "risk" ? "。更换数据接口无法恢复这个入口。" : "");
+        if (r.route.status !== "candidate")
+          return check("s3.strap46").status !== "candidate"
+            ? check("s3.strap46").detail
+            : check("s3.manual").detail;
+        return boot.detail + "。" + check("s3.en_access").detail + "。仍需对照实板。";
+      }
+      function display(index) {
+        r = cases[index].report;
+        filter = "all";
+        query = "";
+        selected = (
+          r.checks.find((c) => c.status === "risk") ||
+          r.checks.find((c) => c.status === "unknown") ||
+          check("s3.manual") ||
+          check("s3.spi")
+        ).id;
+        const s = r.summary;
+        $("cases").innerHTML =
+          cases.length > 1
+            ? cases
+                .map(
+                  (c, i) =>
+                    '<button data-case="' +
+                    i +
+                    '"' +
+                    attr(i === index) +
+                    '><span class="n">' +
+                    String(i + 1).padStart(2, "0") +
+                    "</span>" +
+                    esc(c.label) +
+                    "</button>",
+                )
+                .join("")
+            : "";
+        $("cases").style.display = cases.length > 1 ? "" : "none";
+        const same = cases.filter((c) => c.report.sources.board === r.sources.board).length;
+        const title =
+          r.agent?.question ||
+          (r.diff
+            ? "改版后，原问题解决了吗？"
+            : r.scope === "both" && r.route?.groups[2].contacts.length > 1
+              ? "装壳后，还能手动恢复固件吗？"
+              : scopes[r.scope] + "审查");
+        $("intro").innerHTML =
+          '<div class="intro"><div><div class="eyebrow">ESP32-S3 &nbsp; / &nbsp; ' +
+          esc(scopes[r.scope]) +
+          "</div><h1>" +
+          esc(title) +
+          "</h1>" +
+          '<div class="file"><code>' +
+          esc(r.source) +
+          "</code><span>" +
+          esc(r.target + " · " + r.model) +
+          "</span><span>工程 " +
+          esc(r.sources.board.slice(0, 10)) +
+          "</span>" +
+          (same > 1 ? "<span>" + same + " 种工况共用此工程</span>" : "") +
+          '</div></div><div class="stats">' +
+          [
+            [s.components, "器件"],
+            [s.pins, "引脚"],
+            [s.nets, "网络"],
+          ]
+            .map((a) => '<div class="stat"><b>' + a[0] + "</b>" + a[1] + "</div>")
+            .join("") +
+          "</div></div>" +
+          (r.agent
+            ? '<div class="explainer">' +
+              esc(r.agent.model) +
+              " · 原选 " +
+              esc(r.agent.raw_scope) +
+              " · 执行 " +
+              esc(r.agent.scope) +
+              "</div>"
+            : "");
+        $("overview").innerHTML =
+          '<section class="panel"><div class="overview">' +
+          tag(r.status) +
+          "<h2>" +
+          esc(headline()) +
+          "</h2><p>" +
+          esc(describe()) +
+          "</p></div>" +
+          (r.route ? '<div class="graph">' + diagram() + insight() + "</div>" : "") +
+          "</section>";
+        if ($("experiment")) {
+          $("experiment").onchange = experiment;
+          experiment();
+        }
+        $("diff").innerHTML = r.diff
+          ? '<section class="panel pad"><div class="between"><h2>改版复验</h2><span class="hint">点选检查项核对两版证据</span></div>' +
+            (r.diff.changes
+              .map(
+                (c) =>
+                  '<button class="change" data-code="' +
+                  esc(c.id) +
+                  '">' +
+                  tag(c.kind) +
+                  "<b>" +
+                  esc(c.title) +
+                  '</b><span class="pale">' +
+                  esc(labels[c.before] || "缺记录") +
+                  " → " +
+                  esc(labels[c.after] || "缺记录") +
+                  "</span></button>",
+              )
+              .join("") || "<p>该范围内没有问题记录变化。</p>") +
+            "</section>"
+          : "";
+        $("filters").innerHTML =
+          ["all", "risk", "unknown", "candidate"]
+            .map(
+              (f) =>
+                '<button data-filter="' +
+                f +
+                '">' +
+                (labels[f] || "全部") +
+                " " +
+                r.checks.filter((c) => f === "all" || c.status === f).length +
+                "</button>",
+            )
+            .join("") +
+          '<input type="search" id="search" placeholder="搜索位号、网络或引脚" aria-label="搜索逐项证据">';
+        $("search").oninput = (e) => {
+          query = e.target.value.toLowerCase().trim();
+          list();
+        };
+        $("trace").innerHTML =
+          '<details class="panel pad"><summary>审查边界、工况与输入摘要</summary>' +
+          "<p>假设自动下载不可用，只考虑此工况下允许操作的手动入口。未核对固件、熔丝、真实按钮结构、电压时序或通信。静态候选不代表实板通过。</p>" +
+          r.notes.map((n) => "<p>" + esc(n) + "</p>").join("") +
+          r.questions.map((q) => "<p>追问 · " + esc(q.text) + "</p>").join("") +
+          "<pre>" +
+          esc(
+            JSON.stringify(
+              {
+                scope: r.scope,
+                ruleset: r.ruleset,
+                context: r.context,
+                summary: r.summary,
+                sources: r.sources,
+                input_id: r.input_id,
+              },
+              null,
+              2,
+            ),
+          ) +
+          "</pre></details>";
+        list();
+        requestAnimationFrame(draw);
+      }
+      function table(c) {
+        if (!c.evidence.length) return "";
+        const pcb = c.evidence.some((e) => "pcb" in e);
+        return (
+          "<table><thead><tr><th>位号.脚号</th><th>引脚名</th><th>原理图</th>" +
+          (pcb ? "<th>PCB</th>" : "") +
+          "</tr></thead><tbody>" +
+          c.evidence
+            .map(
+              (e) =>
+                "<tr><td>" +
+                esc(e.ref + "." + e.pin) +
+                "</td><td>" +
+                esc(e.name || "—") +
+                "</td><td>" +
+                esc(net(e)) +
+                "</td>" +
+                (pcb
+                  ? "<td>" +
+                    esc(e.pcb?.length ? e.pcb.map((n) => n || "空网").join(" / ") : "缺记录") +
+                    "</td>"
+                  : "") +
+                "</tr>",
+            )
+            .join("") +
+          "</tbody></table>"
+        );
+      }
+      function list() {
+        const results = r.checks.filter(
+          (c) =>
+            (filter === "all" || filter === c.status) &&
+            [
+              c.id,
+              c.title,
+              c.detail,
+              ...c.evidence.map((e) => [e.ref + "." + e.pin, e.name, e.net, ...(e.pcb || [])].join(" ")),
+            ]
+              .join(" ")
+              .toLowerCase()
+              .includes(query),
+        );
+        if (!results.find((c) => c.id === selected)) selected = results[0]?.id;
+        $("list").innerHTML =
+          results
+            .map(
+              (c) =>
+                '<button class="check" data-code="' +
+                esc(c.id) +
+                '"' +
+                attr(selected === c.id) +
+                "><span>" +
+                esc(c.title) +
+                "</span>" +
+                tag(c.status) +
+                "</button>",
+            )
+            .join("") || '<p class="pad">没有匹配项</p>';
+        document
+          .querySelectorAll("[data-filter]")
+          .forEach((b) => b.setAttribute("aria-pressed", b.dataset.filter === filter));
+        detail();
+      }
+      function detail() {
+        const c = check(selected),
+          old = r.previous?.checks.find((x) => x.id === selected);
+        document.querySelectorAll("[data-code]").forEach((b) => {
+          b.classList.toggle("chosen", b.dataset.code === selected);
+          if (b.classList.contains("check")) b.setAttribute("aria-pressed", b.dataset.code === selected);
+        });
+        const prev = old
+          ? '<details class="old" open><summary>改前 · ' +
+            esc(old.title) +
+            " · " +
+            esc(labels[old.status]) +
+            "</summary><p>" +
+            esc(old.detail) +
+            "</p>" +
+            table(old) +
+            "</details>"
+          : "";
+        if (!c) {
+          $("detail").innerHTML = prev + "<p>当前没有可核实的对应记录。</p>";
+          return;
+        }
+        const ref = r.references[c.source];
+        $("detail").innerHTML =
+          '<div class="between"><h3>' +
+          esc(c.title) +
+          "</h3>" +
+          tag(c.status) +
+          "</div><p>" +
+          esc(c.detail) +
+          "</p>" +
+          table(c) +
+          '<div class="explainer"><b>建议　</b>' +
+          esc(c.advice) +
+          "</div>" +
+          prev +
+          '<div class="between hint"><code>' +
+          esc(c.id) +
+          "</code>" +
+          (ref[1]
+            ? '<a target="_blank" rel="noopener noreferrer" href="' +
+              esc(ref[1]) +
+              '">' +
+              esc(ref[0]) +
+              " ↗</a>"
+            : esc(ref[0])) +
+          "</div>";
+      }
+      document.addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        if (b.hasAttribute("data-case")) display(Number(b.dataset.case));
+        if (b.dataset.filter) {
+          filter = b.dataset.filter;
+          list();
+        }
+        if (b.dataset.code) {
+          if (!b.classList.contains("check")) {
+            query = "";
+            filter = "all";
+            $("search").value = "";
+            list();
+          }
+          selected = b.dataset.code;
+          detail();
+          const current = $("list").querySelector("[aria-pressed=true]");
+          if (current) $("list").scrollTop = current.offsetTop - $("list").firstElementChild.offsetTop;
+          if (!b.classList.contains("check") || window.innerWidth < 851)
+            $("detail").scrollIntoView({ block: "nearest" });
+        }
+      });
+      $("download").onclick = () => {
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(new Blob([JSON.stringify(r, null, 2)], { type: "application/json" }));
+        link.download = "BoardGuard-" + r.input_id.slice(0, 12) + ".json";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1500);
+      };
+      $("print").onclick = () => window.print();
+      window.addEventListener("resize", draw);
+      display(0);
+      document.fonts.ready.then(draw);
+    </script>
+  </body>
+</html>

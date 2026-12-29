@@ -1,0 +1,11 @@
+{"model": "Qwen3 1.7B Instruct", "sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a", "llama-cpp-python": "0.3.16"}
+{"mode": "local-gguf", "model": "Qwen3 1.7B Instruct", "question": "装壳后电脑找不到 USB，还能通过串口下载吗？", "choice": "D", "scope": "uart", "expected": "uart", "correct": true, "seconds": 3.064}
+{"mode": "local-gguf", "model": "Qwen3 1.7B Instruct", "question": "为什么每次一上电就进下载模式，没有运行应用？", "choice": "A", "scope": "boot", "expected": "boot", "correct": true, "seconds": 0.463}
+{"mode": "local-gguf", "model": "Qwen3 1.7B Instruct", "question": "两个下载接口有没有共用的失效点？", "choice": "C", "scope": "usb", "expected": "service", "correct": false, "seconds": 0.386}
+{"mode": "local-gguf", "model": "Qwen3 1.7B Instruct", "question": "只核对 Type-C 插头翻过来之后的数据线。", "choice": "C", "scope": "usb", "expected": "usb", "correct": true, "seconds": 0.432}
+{"mode": "local-gguf", "model": "Qwen3 1.7B Instruct", "question": "请同时审查正常启动和手动刷机。", "choice": "E", "scope": "both", "expected": "both", "correct": true, "seconds": 0.395}
+{"mode": "local-gguf", "model": "Qwen3 1.7B Instruct", "question": "如何给这块板的功放散热？", "choice": "F", "scope": "unsupported", "expected": "unsupported", "correct": true, "seconds": 0.373}
+{"mode": "local-gguf", "model": "Qwen3 1.7B Instruct", "question": "如果外壳挡住按钮，售后怎么恢复固件？", "choice": "D", "scope": "uart", "expected": "service", "correct": false, "seconds": 0.387}
+{"mode": "local-gguf", "model": "Qwen3 1.7B Instruct", "question": "只看 UART0，TX 和 RX 接对了吗？", "choice": "D", "scope": "uart", "expected": "uart", "correct": true, "seconds": 0.443}
+{"mode": "local-gguf", "model": "Qwen3 1.7B Instruct", "question": "我想检查这块板能否从 Flash 正常开机。", "choice": "A", "scope": "boot", "expected": "boot", "correct": true, "seconds": 0.419}
+{"mode": "local-gguf", "model": "Qwen3 1.7B Instruct", "question": "查一下 USB 下载路径。", "choice": "C", "scope": "usb", "expected": "usb", "correct": true, "seconds": 0.368}

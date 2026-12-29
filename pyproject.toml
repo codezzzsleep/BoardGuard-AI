@@ -9,8 +9,13 @@ description = "Evidence-based review of JLCEDA Pro netlists for Agent Skills, MC
 readme = "README.md"
 requires-python = ">=3.10"
 
+[project.optional-dependencies]
+mcp = ["mcp>=1.12,<2"]
+local = ["llama-cpp-python>=0.3.16,<0.4"]
+
 [project.scripts]
 boardguard = "boardguard.cli:main"
+boardguard-mcp = "boardguard.mcp_server:main"
 
 [tool.setuptools]
 packages = ["boardguard"]

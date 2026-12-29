@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 import csv
+import json
+import re
 from dataclasses import dataclass
 from hashlib import sha256
 from io import StringIO
-import json
 from pathlib import Path
-import re
 
 
 class InputError(ValueError):
@@ -61,10 +61,11 @@ class Part:
 class Board:
     parts: dict[str, Part]
     digest: str
+    format: str = "enet/2.0.0"
 
     def summary(self):
         pins = [pin for c in self.parts.values() for pin in c.pins]
-        return {'format': 'enet/2.0.0', 'sha256': self.digest,
+        return {'format': self.format, 'sha256': self.digest,
                 'components': len(self.parts), 'pins': len(pins),
                 'nets': len({p.net for p in pins if p.net}),
                 'unconnected_pins': sum(not p.net for p in pins)}

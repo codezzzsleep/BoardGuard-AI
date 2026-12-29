@@ -1,8 +1,8 @@
 """Read a user-selected active schematic session without opening or closing windows."""
 
 import json
-from pathlib import Path
 import subprocess
+from pathlib import Path
 
 from .netlist import InputError, parse
 
@@ -12,7 +12,7 @@ def capture(session: str, destination: Path, executable: str):
         raise InputError('输出必须是尚不存在的 .enet 文件')
     call = [executable, 'invoke', '--session', session, '--code-file',
             str(Path(__file__).with_suffix('.js').resolve()), '--timeout', '60000']
-    proc = subprocess.run(call, timeout=75, capture_output=True)
+    proc = subprocess.run(call, timeout=75, capture_output=True, check=False)
     if proc.returncode:
         raise InputError(f'EDA CLI 退出码 {proc.returncode}，请检查 doctor 和原理图会话')
     reply = json.loads(proc.stdout.decode('utf-8-sig'))

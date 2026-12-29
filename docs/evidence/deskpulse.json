@@ -1,0 +1,66 @@
+{
+  "sources": {
+    "board": "c2bbe996ad4823f11a10b72779dc827b980dc895ab3f11b3fa803d3c1e765891",
+    "pcb": "19685e889a3854c76aa5211f3e63fee5bc35ce90fc74971871a3cb464322df66",
+    "bom": null
+  },
+  "export": {
+    "format": "enet/2.0.0",
+    "sha256": "bf6d261def584baa07e1a981758542b547e189a83ae4c96096b5b9f1a2d1fb0f",
+    "components": 55,
+    "pins": 214,
+    "nets": 43,
+    "unconnected_pins": 13
+  },
+  "project": {
+    "format": "eprj3/folder",
+    "sha256": "c2bbe996ad4823f11a10b72779dc827b980dc895ab3f11b3fa803d3c1e765891",
+    "components": 55,
+    "pins": 214,
+    "nets": 43,
+    "unconnected_pins": 13,
+    "pcb": {
+      "matched": 214,
+      "missing": 0,
+      "extra": 0,
+      "different": 0
+    }
+  },
+  "different_pin_names_or_nets": 0,
+  "context_assumptions": {
+    "access": {
+      "SW2": true,
+      "SW3": true,
+      "J1": true,
+      "J3": true
+    },
+    "io46_low": null,
+    "uart": {
+      "J3": {
+        "tx": "3",
+        "rx": "4",
+        "gnd": "2"
+      }
+    },
+    "module": ""
+  },
+  "review": {
+    "s3.power": "candidate",
+    "s3.en": "candidate",
+    "s3.spi": "candidate",
+    "s3.strap46": "unknown",
+    "s3.boot_access": "candidate",
+    "s3.en_access": "candidate",
+    "s3.port.J1": "candidate",
+    "s3.port.J3": "candidate",
+    "s3.manual": "unknown",
+    "input.pcb": "candidate"
+  },
+  "questions": [
+    {
+      "field": "io46_low",
+      "text": "释放 EN 时，GPIO46 是否可靠保持低电平？请核实外接驱动或提供采样记录。"
+    }
+  ],
+  "hardware_verified": false
+}

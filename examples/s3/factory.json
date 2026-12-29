@@ -1,0 +1,9 @@
+{
+  "access": {
+    "SW1": false,
+    "TP1": true,
+    "SW2": true,
+    "J1": true,
+    "J2": true
+  }
+}

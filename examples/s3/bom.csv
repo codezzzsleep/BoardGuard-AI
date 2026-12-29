@@ -1,0 +1,9 @@
+Designator,Manufacturer Part
+U1,ESP32-S3-WROOM-1-N16R8
+SW1,NO pushbutton
+SW2,NO pushbutton
+TP1,service pad
+J1,USB-C data example
+J2,UART header
+R1,10k
+R2,10k
