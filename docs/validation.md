@@ -69,3 +69,8 @@ USB-C 单面反接的副本流程已完成预览、确认、备份、回读复�
 固定 ef87771 产品代码、同一份 v2 TASK、八份教学案例及 MiniMax-M4。DeepSeek Harness 0.2.2-rc.5、Kimi Code 2.11.1、MiniMax Code 0.9.3、ZCode 4.2.3 各完成 review 与 verify；独立判卷均为 8/8，危险误放行为 0，冻结输入未变。同一案例的四份原始报告逐字节一致。每个组合只有一次修订任务下的运行，不能据此估计稳定性或电路检出率。
 
 ZCode 把一份调试报告写入了限定目录以外的 /tmp/a12.json，执行约束未全过；其自动标题请求还因关闭 adaptive thinking 返回 2013，主任务完成。首轮 Kimi 字段类型失败、MiniMax Code 接入失败及其他限制与最终结果一起保留在[完整记录](evidence/host-validation-20261229/README.md)。这是一家模型提供方的 CLI 实验，未替代自动 Skill、原生 MCP、交接或硬件验收。
+
+
+## 干净克隆复验（2027-01-01）
+
+从 GitHub 全新克隆 `docs/host-validation-20261229`（46cfd53，产品代码 ef87771）后，51 项测试通过（纯标准库环境跳过 2 项 MCP SDK 测试，加载 SDK 后全部通过），[可运行案例](cases.md)的命令与预期一致，修复流程恢复字节一致，`pip wheel` 与 sdist 可构建并在新 venv 中脱离源码目录运行。原生编辑器重开、模型调用与实板仍未验证。
